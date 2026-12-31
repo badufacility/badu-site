@@ -141,7 +141,7 @@ function bindForm(f){
   if(!popup){err.textContent='Die Nachricht konnte nicht geöffnet werden. Bitte erlauben Sie Pop-ups oder rufen Sie uns an: 078 830 72 16.';err.hidden=false;return}
   sendEnv(env,function(){showOk(false)});
  });
- ok.querySelector('.again').onclick=function(){f.reset();env.classList.add('flap-open','is-open');env.querySelector('.letter').removeAttribute('inert');if(map[key])f.Leistung.value=map[key];[].forEach.call(f.querySelectorAll('.ktb'),function(k){k.hidden=true});f.classList.remove('tried');firm.hidden=true;ok.hidden=true;wrap.classList.remove('sent','done');env.classList.remove('flying');env.hidden=false;env.classList.add('landing');setTimeout(function(){env.classList.remove('landing')},800)};
+ ok.querySelector('.again').onclick=function(){f.reset();env.classList.add('flap-open','is-open');env.querySelector('.letter').removeAttribute('inert');if(map[key])f.Leistung.value=map[key];[].forEach.call(f.querySelectorAll('.ktb'),function(k){k.hidden=true});f.classList.remove('tried');firm.hidden=f.typ.value!=='Unternehmen';ok.hidden=true;wrap.classList.remove('sent','done');env.classList.remove('flying');env.hidden=false;env.classList.add('landing');setTimeout(function(){env.classList.remove('landing')},800)};
 }
 var m=document.getElementById('mnav'),bu=document.getElementById('burger');
 function close(){m.classList.remove('open');bu.setAttribute('aria-expanded','false');document.body.style.overflow=''}
