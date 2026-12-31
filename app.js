@@ -95,7 +95,7 @@ function sendEnv(env,done){
  setTimeout(function(){env.hidden=true;wrap.classList.add('done');delete env.dataset.busy;done()},t2+(RM()?0:1300));
 }
 function bindForm(f){
- var via='mail',firm=f.querySelector('.firm'),env=f.closest('.env'),wrap=env.parentNode,ok=wrap.querySelector('.fok');
+ var pending=false,firm=f.querySelector('.firm'),env=f.closest('.env'),wrap=env.parentNode,ok=wrap.querySelector('.fok');
  var openIt=function(e){if(e)e.stopPropagation();openEnv(env,function(){focusFirst(f)})};
  /* 20.10.2026: Formular sofort offen – der geschlossene Umschlag hielt Besucher vom Ausfüllen ab (0 Anfragen aus Google Ads). */
  env.classList.add('flap-open','is-open');env.querySelector('.letter').removeAttribute('inert');
@@ -104,30 +104,44 @@ function bindForm(f){
  env.addEventListener('keydown',function(e){if(e.key==='Escape'&&env.classList.contains('is-open'))closeEnv(env)});
  env.querySelector('.pocket').addEventListener('click',function(e){if(!env.classList.contains('is-open'))openIt(e)});
  [].forEach.call(f.querySelectorAll('input[name=typ]'),function(r){r.addEventListener('change',function(){firm.hidden=f.typ.value!=='Unternehmen'})});
- [].forEach.call(f.querySelectorAll('[data-via]'),function(b){b.addEventListener('click',function(){via=b.dataset.via})});
+ var business=document.querySelector('[data-business]');
+ if(business)business.addEventListener('click',function(){f.typ.value='Unternehmen';firm.hidden=false});
  var key=document.body.dataset.page||'home'; var map={"umzugsreinigung-zuerich": "Umzugsreinigung", "endreinigung-zuerich": "Endreinigung", "baureinigung-zuerich": "Baureinigung", "entsorgung-zuerich": "Entsorgung und Räumung", "bueroreinigung-zuerich": "Büroreinigung", "hauswartung-zuerich": "Hauswartung", "praxisreinigung-zuerich": "Praxisreinigung"}; if(map[key]){f.querySelector('select').value=map[key]}
  f.addEventListener('submit',function(e){
-  e.preventDefault();f.classList.add('tried');var err=f.querySelector('.ferr'),miss=[];
-  [].forEach.call(f.querySelectorAll('[required]'),function(i){if(!i.value.trim())miss.push(i.closest('label').querySelector('.flt').textContent.replace(' *','').trim())});
-  var m=f.querySelector('[type=email]');if(m.value&&!/^\S+@\S+\.\S+$/.test(m.value))miss.push('gültige E-Mail');
-  if(miss.length){err.textContent='Bitte ergänzen: '+miss.join(', ')+'.';err.hidden=false;var first=[].filter.call(f.querySelectorAll('[required]'),function(i){return !i.value.trim()})[0];if(first)first.focus();return}
+  e.preventDefault();
+  if(pending||env.dataset.busy)return;
+  var via=e.submitter&&e.submitter.dataset.via==='wa'?'wa':'mail';
+  f.classList.add('tried');
+  var err=f.querySelector('.ferr'),miss=[],first;
+  [].forEach.call(f.querySelectorAll('[required],input[type=email]'),function(i){
+   var value=i.value.trim();
+   i.removeAttribute('aria-invalid');
+   if((i.required&&!value)||(i.type==='email'&&value&&(!i.validity.valid||!/^\S+@\S+\.\S+$/.test(value)))){
+    first=first||i;i.setAttribute('aria-invalid','true');
+    miss.push(i.type==='email'?'gültige E-Mail':i.getAttribute('aria-label')||i.name);
+   }
+  });
+  if(first){err.textContent='Bitte prüfen: '+miss.join(', ')+'.';err.hidden=false;first.focus();return}
   err.hidden=true;
   var rows=['Kunde: '+f.typ.value].concat([].map.call(f.querySelectorAll('select,input:not([type=radio]):not([name=botcheck]),textarea'),function(i){return i.value.trim()&&!i.closest('[hidden]')?i.name+': '+i.value.trim()+(i.dataset.kt?' ('+i.dataset.kt+')':''):''}).filter(Boolean));
   var body='Guten Tag\n\nIch bitte um eine Offerte:\n\n'+rows.join('\n')+'\n\nFreundliche Grüsse';
   var url=via==='wa'?'https://wa.me/41788307216?text='+encodeURIComponent(body):'mailto:info@badufacility.ch?subject='+encodeURIComponent('Offerte: '+f.Leistung.value+' ('+f.typ.value+')')+'&body='+encodeURIComponent(body);
   var showOk=function(sent){if(window.baduStat)window.baduStat(sent?'form-sent':'form-prepared');if(window.baduTrack)window.baduTrack(sent?'generate_lead':'offer_prepared',{form:'offerte'});if(window.baduConv)window.baduConv(sent?'lead':'kontakt');ok.querySelector('h3').textContent=sent?'Anfrage gesendet':'Anfrage vorbereitet';ok.querySelector('p').textContent=sent?'Danke! Ihre Anfrage ist bei uns angekommen. Wir melden uns mit Ihrer Offerte.':'Ihre Nachricht wurde in Ihrem E-Mail- oder WhatsApp-Programm geöffnet. Senden Sie sie dort ab – wir melden uns mit Ihrer Offerte.';ok.hidden=false;ok.setAttribute('tabindex','-1');ok.focus({preventScroll:true})};
   if(via!=='wa'&&W3K){
-   var sb=f.querySelector('[data-via=mail]'),old=sb.innerHTML;sb.disabled=true;sb.textContent='Wird gesendet …';
+   var sb=f.querySelector('[data-via=mail]'),old=sb.innerHTML;var wa=f.querySelector('[data-via=wa]');
+   pending=true;wa.disabled=true;sb.disabled=true;sb.textContent='Wird gesendet …';
    var em=f.querySelector('[type=email]').value.trim();
    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3K,subject:'Offerte: '+f.Leistung.value+' ('+f.typ.value+')',from_name:'Website badufacility.ch',name:f.Name.value.trim(),email:em||undefined,replyto:em||undefined,message:body+adSrc(),botcheck:f.botcheck.checked})})
-   .then(function(r){return r.json()}).then(function(d){if(!d||!d.success)throw 0;sb.disabled=false;sb.innerHTML=old;sendEnv(env,function(){showOk(true)})})
-   .catch(function(){sb.disabled=false;sb.innerHTML=old;err.textContent='Senden fehlgeschlagen. Bitte versuchen Sie es erneut oder rufen Sie uns an: 078 830 72 16.';err.hidden=false});
+   .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(!d||d.success!==true)throw 0;pending=false;wa.disabled=false;sb.disabled=false;sb.innerHTML=old;sendEnv(env,function(){showOk(true)})})
+   .catch(function(){pending=false;wa.disabled=false;sb.disabled=false;sb.innerHTML=old;err.textContent='Senden fehlgeschlagen. Bitte versuchen Sie es erneut oder rufen Sie uns an: 078 830 72 16.';err.hidden=false});
    return;
   }
-  try{window.open(url,'_blank')}catch(x){}
+  var popup;
+  try{popup=window.open('about:blank','_blank');if(popup){popup.opener=null;popup.location.replace(url)}}catch(x){if(popup)popup.close();popup=null}
+  if(!popup){err.textContent='Die Nachricht konnte nicht geöffnet werden. Bitte erlauben Sie Pop-ups oder rufen Sie uns an: 078 830 72 16.';err.hidden=false;return}
   sendEnv(env,function(){showOk(false)});
  });
- ok.querySelector('.again').onclick=function(){f.reset();[].forEach.call(f.querySelectorAll('.ktb'),function(k){k.hidden=true});f.classList.remove('tried');firm.hidden=true;ok.hidden=true;wrap.classList.remove('sent','done');env.classList.remove('flying');env.hidden=false;env.classList.add('landing');setTimeout(function(){env.classList.remove('landing')},800)};
+ ok.querySelector('.again').onclick=function(){f.reset();env.classList.add('flap-open','is-open');env.querySelector('.letter').removeAttribute('inert');if(map[key])f.Leistung.value=map[key];[].forEach.call(f.querySelectorAll('.ktb'),function(k){k.hidden=true});f.classList.remove('tried');firm.hidden=true;ok.hidden=true;wrap.classList.remove('sent','done');env.classList.remove('flying');env.hidden=false;env.classList.add('landing');setTimeout(function(){env.classList.remove('landing')},800)};
 }
 var m=document.getElementById('mnav'),bu=document.getElementById('burger');
 function close(){m.classList.remove('open');bu.setAttribute('aria-expanded','false');document.body.style.overflow=''}
