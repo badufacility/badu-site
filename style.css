@@ -897,3 +897,4 @@ main{padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
 @media(min-width:1024px){.hero{min-height:620px!important}.hero .hbg{object-position:72% 18%!important}}
 
 @media(min-width:1024px){.hero{min-height:clamp(560px,72vh,680px)!important}.hero .hbg{object-position:68% 20%!important;transform:none!important}}
+@media(min-width:1024px){.hero{min-height:500px!important}.hero .hbg{object-position:68% 15%!important}}
