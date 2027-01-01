@@ -902,7 +902,7 @@ main{padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
 .shero.m-bottom .sphotow::after{background:linear-gradient(0deg,rgba(0,87,217,.9) 0%,rgba(0,87,217,.55) 34%,rgba(0,128,255,0) 68%)!important}
 .abphoto{aspect-ratio:16/10!important}
 .abphoto img{object-position:68% 18%!important}
-img[src*="badu-logo-nova"]{object-fit:contain!important;max-width:100%;height:auto}
+img[src*="badu-logo"]{object-fit:contain!important;max-width:100%;height:auto}
 .gh .hdr img,.hdr img{height:60px!important;width:auto!important;max-width:min(200px,42vw)!important;object-fit:contain!important}
 .mlogo img{height:34px!important;width:auto!important;max-width:120px!important;object-fit:contain!important}
 .lhead img{height:34px!important;width:auto!important;max-width:120px!important;object-fit:contain!important}
