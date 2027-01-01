@@ -106,7 +106,7 @@ function bindForm(f){
  [].forEach.call(f.querySelectorAll('input[name=typ]'),function(r){r.addEventListener('change',function(){firm.hidden=f.typ.value!=='Unternehmen'})});
  var business=document.querySelector('[data-business]');
  if(business)business.addEventListener('click',function(){f.typ.value='Unternehmen';firm.hidden=false});
- var key=document.body.dataset.page||'home'; var map={"umzugsreinigung-zuerich": "Umzugsreinigung", "endreinigung-zuerich": "Endreinigung", "baureinigung-zuerich": "Baureinigung", "entsorgung-zuerich": "Entsorgung und Räumung", "bueroreinigung-zuerich": "Büroreinigung", "hauswartung-zuerich": "Hauswartung", "praxisreinigung-zuerich": "Praxisreinigung"}; if(map[key]){f.querySelector('select').value=map[key]}
+ var key=document.body.dataset.page||'home'; var map={"umzugsreinigung-zuerich": "Umzugsreinigung", "endreinigung-zuerich": "Endreinigung", "baureinigung-zuerich": "Baureinigung", "entsorgung-zuerich": "Entsorgung und Räumung", "bueroreinigung-zuerich": "Büroreinigung", "hauswartung-zuerich": "Hauswartung", "praxisreinigung-zuerich": "Praxisreinigung", "gartenpflege": "Gartenpflege"}; if(map[key]){f.querySelector('select').value=map[key]}
  f.addEventListener('submit',function(e){
   e.preventDefault();
   if(pending||env.dataset.busy)return;
