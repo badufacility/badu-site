@@ -952,3 +952,8 @@ img[src*="badu-logo"]{object-fit:contain!important;max-width:100%;height:auto}
 @media (max-width:1023px){
  body.has-rail:has(.env.is-open) .grb{opacity:0;pointer-events:none}
 }
+/* Homepage: foto nova, pessoas à direita e rostos inteiros */
+body[data-page="home"] .hero .hbg{object-position:86% 4%!important}
+@media (max-width:760px){
+ body[data-page="home"] .hero .hbg{object-position:80% 28%!important}
+}
