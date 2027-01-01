@@ -902,3 +902,5 @@ main{padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
 .rail{background:linear-gradient(180deg,#0080FF,#0B2A4A)!important}
 .hero .hbg,.shero img{object-fit:cover!important;object-position:top center!important;max-width:100%!important;filter:none!important}
 .hero .hbg,.shero .sphotow img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:68% 18%!important;transform:none!important;filter:none!important}
+@media(min-width:1024px){.hero{min-height:420px!important}}
+@media(max-width:760px){body.has-rail .hero .hbg{aspect-ratio:16/10!important}}
