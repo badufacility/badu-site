@@ -848,8 +848,8 @@ main{padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
  .lhead span{font-size:16px}
  .seg{flex-wrap:nowrap!important;gap:8px!important;margin-bottom:10px!important}
  .seg label{flex:1 1 0!important}
- .seg span{min-height:42px!important;font-size:14px;border-radius:12px}
- .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .seg span{min-height:46px!important;font-size:14px;border-radius:12px}
+ .fgrid{grid-template-columns:1fr!important;gap:8px!important}
  .fl{padding:10px 10px 10px 38px!important;border-radius:12px}
  .fl .fico{left:12px!important;width:18px!important;height:18px!important}
  .fl input,.fl select,.fl textarea{font-size:16px!important}
@@ -900,7 +900,7 @@ main{padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
 .shero.hasimg .sphotow::after{background:linear-gradient(90deg,rgba(11,42,74,.78) 0%,rgba(11,42,74,.45) 34%,rgba(0,128,255,.08) 58%,rgba(191,227,255,0) 72%)!important}
 .shero.m-bottom .sphotow::after{background:linear-gradient(0deg,rgba(0,87,217,.9) 0%,rgba(0,87,217,.55) 34%,rgba(0,128,255,0) 68%)!important}
 .abphoto{aspect-ratio:16/10!important}
-img[src*="badu-logo-nova"]{object-fit:contain!important;height:auto!important}
+img[src*="badu-logo-nova"]{object-fit:contain!important;max-width:100%}
 @media(max-width:1023px){.hero{min-height:520px!important}.hero .hbg,.shero.hasimg .sphotow img{object-position:72% 14%!important}}
 @media(max-width:760px){
  body.has-rail .hero{min-height:0!important}
@@ -909,4 +909,32 @@ img[src*="badu-logo-nova"]{object-fit:contain!important;height:auto!important}
  .shero.sm{min-height:420px!important}
  .shero.hasimg .sphotow img{object-position:85% 12%!important}
  .shero.hasimg .sphotow::after{background:linear-gradient(0deg,rgba(0,87,217,.92) 0%,rgba(0,87,217,.58) 38%,rgba(0,128,255,0) 72%)!important}
+}
+
+/* Kontakt am Handy: Nummer antippbar, Footer-Links mit genug Fläche, Inhalt über Badge und Leiste */
+@media (max-width:760px){
+ .lead a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#0066FF}
+ .small a{display:inline-flex;align-items:center;min-height:44px}
+ .foot2 a[href^="tel:"],.foot2 a[href^="mailto:"]{display:flex;align-items:center;min-height:44px}
+}
+@media (max-width:1023px){
+ body.has-rail{padding-bottom:calc(160px + env(safe-area-inset-bottom,0px))}
+ .mnav{z-index:90}
+}
+/* Cookie-Hinweis am Handy: Titel und Anrufen/Offerte bleiben sichtbar */
+@media (max-width:760px){
+ .ckb{padding:10px 12px}
+ .ckb .ckt{font-size:15px;margin-bottom:2px}
+ .ckb p{font-size:12.5px;line-height:1.35;margin-bottom:8px}
+ .plzlist{z-index:45}
+ body[data-page="entsorgung-zuerich"] .ckb{top:308px!important;bottom:auto!important}
+ body[data-page="offerte"] .ckb{top:312px!important;bottom:auto!important}
+}
+@media (max-width:380px){
+ body[data-page="entsorgung-zuerich"] .ckb{top:346px!important}
+ body[data-page="offerte"] .ckb{top:304px!important}
+ .ckb p{font-size:12px;line-height:1.32}
+}
+@media (max-width:1023px){
+ body.has-rail:has(.env.is-open) .grb{opacity:0;pointer-events:none}
 }
