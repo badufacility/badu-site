@@ -890,3 +890,5 @@ main{padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
  body.has-rail .hero .h1{font-size:clamp(28px,8vw,34px)!important;text-shadow:none}
  body.has-rail .hero .hcta .btn{min-height:52px}
 }
+
+.hero .hbg{width:100%!important;object-fit:cover!important;image-rendering:auto}
