@@ -923,17 +923,17 @@ img[src*="badu-logo-nova"]{object-fit:contain!important;max-width:100%}
 }
 /* Cookie-Hinweis am Handy: Titel und Anrufen/Offerte bleiben sichtbar */
 @media (max-width:760px){
- .ckb{padding:10px 12px}
+ .ckb{padding:8px 12px}
  .ckb .ckt{font-size:15px;margin-bottom:2px}
- .ckb p{font-size:12.5px;line-height:1.35;margin-bottom:8px}
+ .ckb p{font-size:12.5px;line-height:1.32;margin-bottom:6px}
  .plzlist{z-index:45}
  body[data-page="entsorgung-zuerich"] .ckb{top:308px!important;bottom:auto!important}
- body[data-page="offerte"] .ckb{top:312px!important;bottom:auto!important}
+ body[data-page="offerte"] .ckb{top:290px!important;bottom:auto!important}
 }
 @media (max-width:380px){
  body[data-page="entsorgung-zuerich"] .ckb{top:346px!important}
- body[data-page="offerte"] .ckb{top:304px!important}
- .ckb p{font-size:12px;line-height:1.32}
+ body[data-page="offerte"] .ckb{top:290px!important}
+ .ckb p{font-size:12px;line-height:1.3}
 }
 @media (max-width:1023px){
  body.has-rail:has(.env.is-open) .grb{opacity:0;pointer-events:none}
