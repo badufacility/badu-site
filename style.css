@@ -892,22 +892,36 @@ main{padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
 }
 
 
-/* Fotos Badu 2027-01-01: capa menor, rostos inteiros, só azul bebé/azul */
+/* Fotos: proporção natural, enquadramento por foto, rostos inteiros */
 .hero{min-height:420px!important}
-.hero .hbg,.shero.hasimg .sphotow img,.abphoto img{width:100%!important;height:100%!important;max-width:100%!important;object-fit:cover!important;object-position:72% 0%!important;transform:none!important;animation:none!important;filter:none!important}
+.hero .hbg,.abphoto img{width:100%!important;height:100%!important;max-width:100%!important;object-fit:cover!important;object-position:74% 22%!important;transform:none!important;animation:none!important;filter:none!important}
+.shero.hasimg .sphotow img{width:100%!important;height:100%!important;max-width:100%!important;object-fit:cover!important;object-position:var(--pd, 58% 24%)!important;transform:none!important;animation:none!important;filter:none!important}
 .shero{min-height:clamp(480px,62dvh,600px)!important;background:linear-gradient(125deg,#0B2A4A,#0080FF 55%,#BFE3FF)!important}
 .shero.sm{min-height:420px!important}
 .shero.hasimg .sphotow::after{background:linear-gradient(90deg,rgba(11,42,74,.78) 0%,rgba(11,42,74,.45) 34%,rgba(0,128,255,.08) 58%,rgba(191,227,255,0) 72%)!important}
 .shero.m-bottom .sphotow::after{background:linear-gradient(0deg,rgba(0,87,217,.9) 0%,rgba(0,87,217,.55) 34%,rgba(0,128,255,0) 68%)!important}
 .abphoto{aspect-ratio:16/10!important}
-img[src*="badu-logo-nova"]{object-fit:contain!important;max-width:100%}
-@media(max-width:1023px){.hero{min-height:520px!important}.hero .hbg,.shero.hasimg .sphotow img{object-position:72% 14%!important}}
+.abphoto img{object-position:68% 18%!important}
+img[src*="badu-logo-nova"]{object-fit:contain!important;max-width:100%;height:auto}
+.gh .hdr img,.hdr img{height:60px!important;width:auto!important;max-width:min(200px,42vw)!important;object-fit:contain!important}
+.mlogo img{height:34px!important;width:auto!important;max-width:120px!important;object-fit:contain!important}
+.lhead img{height:34px!important;width:auto!important;max-width:120px!important;object-fit:contain!important}
+.flogo img{height:48px!important;width:auto!important;max-width:160px!important;object-fit:contain!important}
+.rflogo img{width:64px!important;height:auto!important;max-width:64px!important;object-fit:contain!important}
+.rail .rlogo img{width:60px!important;height:auto!important;max-width:60px!important;object-fit:contain!important}
+.seal img{width:56%!important;height:auto!important;max-width:56%!important;object-fit:contain!important}
+@media (max-width:760px){
+ .gh .hdr img,.hdr img{height:50px!important;max-width:min(160px,48vw)!important}
+ .lhead img{height:30px!important;max-width:110px!important}
+}
+@media(max-width:1023px){.hero{min-height:520px!important}.hero .hbg{object-position:72% 16%!important}}
 @media(max-width:760px){
  body.has-rail .hero{min-height:0!important}
- body.has-rail .hero .hbg{width:100%!important;height:auto!important;aspect-ratio:16/10!important;object-position:72% 16%!important}
+ body.has-rail .hero .hbg{width:100%!important;height:auto!important;aspect-ratio:16/10!important;object-position:78% 18%!important}
  .shero,.shero.hasimg{min-height:min(68dvh,520px)!important}
+ .shero.hasimg{min-height:calc(100dvh - 148px)!important}
  .shero.sm{min-height:420px!important}
- .shero.hasimg .sphotow img{object-position:85% 12%!important}
+ .shero.hasimg .sphotow img{object-position:var(--pm, 58% 16%)!important}
  .shero.hasimg .sphotow::after{background:linear-gradient(0deg,rgba(0,87,217,.92) 0%,rgba(0,87,217,.58) 38%,rgba(0,128,255,0) 72%)!important}
 }
 
