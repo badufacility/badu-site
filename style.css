@@ -249,7 +249,7 @@ p{text-wrap:pretty}
 /* ===== mobile drawer (half page) ===== */
 .mnav{display:block!important;position:fixed;inset:0;z-index:70;pointer-events:none;padding:0!important;background:none!important;overflow:visible!important}
 .mnav.open{pointer-events:auto}
-.mback{position:absolute;inset:0;background:rgba(8,30,15,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .35s ease}
+.mback{position:absolute;inset:0;background:rgba(11,42,74,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .35s ease}
 .mnav.open .mback{opacity:1}
 .mpanel{position:absolute;top:0;right:0;bottom:0;width:min(62vw,380px);min-width:260px;background:linear-gradient(170deg,#0080FF 0%,#0B4019 70%,#08331A 100%);color:#fff;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 18px) 18px calc(env(safe-area-inset-bottom,0px) + 18px);box-shadow:-24px 0 60px rgba(0,0,0,.3);transform:translateX(104%);transition:transform .45s cubic-bezier(.22,1,.36,1);overflow-y:auto;border-radius:22px 0 0 22px}
 .mnav.open .mpanel{transform:none}
@@ -779,7 +779,7 @@ main{padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
  body.has-rail .gh{display:none}
  body.has-rail .in{padding-left:max(clamp(20px,6vw,112px),136px)}
  .rail{position:fixed;left:18px;top:18px;bottom:18px;z-index:80;width:84px;padding:14px 12px;border-radius:28px;
-  background:rgba(13,59,26,.55);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+  background:rgba(0,87,217,.75);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
   box-shadow:0 20px 50px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.3);display:flex;flex-direction:column;gap:6px;transition:width .45s cubic-bezier(.22,1,.36,1)}
  .rail.open{width:240px}
  .rail .rlogo{display:flex;align-items:center;gap:12px;height:70px;padding:0;margin:6px 0 18px;text-decoration:none;color:#fff}
@@ -892,3 +892,5 @@ main{padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
 }
 
 .hero .hbg{width:100%!important;object-fit:cover!important;image-rendering:auto}
+
+.hero .hbg{object-position:72% 12%!important}
