@@ -183,19 +183,20 @@ var GREV={"rating": 4.9, "count": 43, "url": "https://maps.app.goo.gl/Wn3R3nRprt
 
 })();
 
-/* Google Analytics 4 (G-4SPCGPR4LT) + Google-Ads-Conversion-Messung (AW-18615317340) nur nach ausdrücklicher Einwilligung.
-   Ohne «Alle erlauben» läuft nur die cookielose Conversion-Messung (Consent Mode, keine Cookies, IP gekürzt, ads_data_redaction). Personalisierte Werbung bleibt immer aus.
+/* Google Analytics 4 (G-4SPCGPR4LT) + Google-Ads-Conversion-Messung (AW-18615317340).
+   Der Google-Tag steht im HTML-Kopf jeder öffentlichen Seite. Consent Mode v2 startet mit allen Speichern auf denied.
+   «Alle erlauben» gibt Analytics und Ads-Messung frei. Ohne Einwilligung bleiben die Speicher denied: cookielose Messung, ads_data_redaction. Personalisierte Werbung bleibt immer aus.
    Alte Wahl «analytics» (vor Dez. 2026) = nur Analytics, keine Ads-Messung. */
 (function(){
  var GA='G-4SPCGPR4LT',AW='AW-18615317340',KEY='badu-consent-v1',loaded=false,ads=false;
  var CONV={lead:AW+'/8poHCKevjMYdENzmvKxF',kontakt:AW+'/b74MCNea5ccdENzmvKxF'};
  window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments)}
- gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ if(!window.baduGtagReady)gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
  function read(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
  function save(c){try{localStorage.setItem(KEY,JSON.stringify({choice:c,date:new Date().toISOString()}))}catch(e){}}
  var base=false;
- function boot(){if(base)return;base=true;var t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id='+AW;document.head.appendChild(t);gtag('set','url_passthrough',true);gtag('set','ads_data_redaction',true);gtag('js',new Date());gtag('config',AW,{allow_ad_personalization_signals:false})}
- function load(withAds){boot();if(withAds&&!ads){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted'})}if(loaded){ads=ads||withAds;return}loaded=true;ads=ads||withAds;gtag('consent','update',{analytics_storage:'granted'});gtag('config',GA,{allow_google_signals:false,allow_ad_personalization_signals:false})}
+ function boot(){if(base)return;base=true;if(window.baduGtagReady||document.querySelector('script[src*="googletagmanager.com/gtag/js"]'))return;var t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id='+AW;document.head.appendChild(t);gtag('set','url_passthrough',true);gtag('set','ads_data_redaction',true);gtag('js',new Date());gtag('config',AW,{allow_ad_personalization_signals:false})}
+ function load(withAds){boot();if(withAds&&!ads){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'denied'})}if(loaded){ads=ads||withAds;return}loaded=true;ads=ads||withAds;gtag('consent','update',{analytics_storage:'granted',ad_personalization:'denied'});if(!window.baduGtagReady)gtag('config',GA,{allow_google_signals:false,allow_ad_personalization_signals:false})}
  window.baduTrack=function(name,params){if(loaded)gtag('event',name,params||{})};
  /* Google-Ads-Conversion: lead = Anfrage gesendet, kontakt = Klick auf Anrufen/WhatsApp (oder Anfrage per WhatsApp/E-Mail vorbereitet) */
  window.baduConv=function(kind){boot();if(CONV[kind])gtag('event','conversion',{send_to:CONV[kind],value:1,currency:'CHF'})};
@@ -205,7 +206,7 @@ var GREV={"rating": 4.9, "count": 43, "url": "https://maps.app.goo.gl/Wn3R3nRprt
   var root=(document.body&&document.body.getAttribute('data-root'))||'./';
   var b=document.createElement('aside');b.className='ckb';b.setAttribute('role','dialog');b.setAttribute('aria-labelledby','ckbT');
   b.innerHTML='<p class="ckt" id="ckbT">Ihre Privatsphäre</p><p>Mit Ihrer Zustimmung verwenden wir Google Analytics und messen, ob unsere Google-Anzeigen zu Anfragen führen. Keine personalisierte Werbung, keine Formularinhalte. <a href="'+root+'cookies/">Mehr erfahren</a></p><div class="ckx"><button type="button" class="btn bo" data-c="essential">Nur notwendige</button><button type="button" class="btn by" data-c="all">Alle erlauben</button></div>';
-  b.addEventListener('click',function(e){var k=e.target.closest('[data-c]');if(!k)return;var c=k.getAttribute('data-c');save(c);if(c==='all')load(true);else gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied'});b.remove()});
+  b.addEventListener('click',function(e){var k=e.target.closest('[data-c]');if(!k)return;var c=k.getAttribute('data-c');save(c);if(c==='all')load(true);else gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});b.remove()});
   document.body.appendChild(b);
  }
  function init(){
