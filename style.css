@@ -991,10 +991,14 @@ body[data-page="raeumen-entsorgen-transporte-zuerich"] .shero.hasimg .sphotow im
     font-size:13px!important;
   }
   /* O caderno fica na parte de baixo da foto: o texto começa abaixo do quadro inteiro */
-  body[data-page="hauswartung-zuerich"] .shero.hasimg,
-  body[data-page="raeumen-entsorgen-transporte-zuerich"] .shero.hasimg{
+  body[data-page="hauswartung-zuerich"] .shero.hasimg{
     min-height:0!important;
     padding:calc(100vw * 992 / 1024) 0 28px!important;
+    align-items:flex-start!important;
+  }
+  body[data-page="raeumen-entsorgen-transporte-zuerich"] .shero.hasimg{
+    min-height:0!important;
+    padding:calc(100vw * 1536 / 1584) 0 28px!important;
     align-items:flex-start!important;
   }
 }
@@ -1007,7 +1011,7 @@ body[data-page="raeumen-entsorgen-transporte-zuerich"] .shero.hasimg .sphotow im
   body[data-page="raeumen-entsorgen-transporte-zuerich"] .shero.hasimg .sphotow{
     left:auto!important;
     right:0!important;
-    width:min(100%, calc((100dvh - 72px) * 1024 / 992))!important;
+    width:min(100%, calc((100dvh - 72px) * 1584 / 1536))!important;
   }
   body[data-page="raeumen-entsorgen-transporte-zuerich"] .shero.hasimg .sphotow img{
     object-fit:contain!important;
