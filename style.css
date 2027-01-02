@@ -958,7 +958,8 @@ body[data-page="praxisreinigung-zuerich"] .shero.hasimg .sphotow img,
 body[data-page="bueroreinigung-zuerich"] .shero.hasimg .sphotow img,
 body[data-page="baureinigung-zuerich"] .shero.hasimg .sphotow img,
 body[data-page="gartenpflege"] .shero.hasimg .sphotow img,
-body[data-page="hauswartung-zuerich"] .shero.hasimg .sphotow img{
+body[data-page="hauswartung-zuerich"] .shero.hasimg .sphotow img,
+body[data-page="raeumen-entsorgen-transporte-zuerich"] .shero.hasimg .sphotow img{
   object-fit:contain!important;
   object-position:100% 0%!important;
   background:transparent!important;
@@ -968,14 +969,16 @@ body[data-page="hauswartung-zuerich"] .shero.hasimg .sphotow img{
   body[data-page="bueroreinigung-zuerich"] .shero.hasimg .sphotow img,
   body[data-page="baureinigung-zuerich"] .shero.hasimg .sphotow img,
   body[data-page="gartenpflege"] .shero.hasimg .sphotow img,
-  body[data-page="hauswartung-zuerich"] .shero.hasimg .sphotow img{
+  body[data-page="hauswartung-zuerich"] .shero.hasimg .sphotow img,
+body[data-page="raeumen-entsorgen-transporte-zuerich"] .shero.hasimg .sphotow img{
     object-position:center 0%!important;
   }
   body[data-page="praxisreinigung-zuerich"] .shero.hasimg .sh1,
   body[data-page="bueroreinigung-zuerich"] .shero.hasimg .sh1,
   body[data-page="baureinigung-zuerich"] .shero.hasimg .sh1,
   body[data-page="gartenpflege"] .shero.hasimg .sh1,
-  body[data-page="hauswartung-zuerich"] .shero.hasimg .sh1{
+  body[data-page="hauswartung-zuerich"] .shero.hasimg .sh1,
+  body[data-page="raeumen-entsorgen-transporte-zuerich"] .shero.hasimg .sh1{
     font-size:20px!important;
     line-height:1.05!important;
   }
@@ -983,13 +986,31 @@ body[data-page="hauswartung-zuerich"] .shero.hasimg .sphotow img{
   body[data-page="bueroreinigung-zuerich"] .shero.hasimg .slead,
   body[data-page="baureinigung-zuerich"] .shero.hasimg .slead,
   body[data-page="gartenpflege"] .shero.hasimg .slead,
-  body[data-page="hauswartung-zuerich"] .shero.hasimg .slead{
+  body[data-page="hauswartung-zuerich"] .shero.hasimg .slead,
+  body[data-page="raeumen-entsorgen-transporte-zuerich"] .shero.hasimg .slead{
     font-size:13px!important;
   }
   /* O caderno fica na parte de baixo da foto: o texto começa abaixo do quadro inteiro */
-  body[data-page="hauswartung-zuerich"] .shero.hasimg{
+  body[data-page="hauswartung-zuerich"] .shero.hasimg,
+  body[data-page="raeumen-entsorgen-transporte-zuerich"] .shero.hasimg{
     min-height:0!important;
     padding:calc(100vw * 992 / 1024) 0 28px!important;
     align-items:flex-start!important;
+  }
+}
+
+/* Neue Seite: Text bleibt links, das ganze Foto mit Gesichtern und Logos bleibt sichtbar */
+@media (min-width:1101px){
+  body[data-page="raeumen-entsorgen-transporte-zuerich"] .shero.hasimg .shtext > *{
+    max-width:min(460px,36vw);
+  }
+  body[data-page="raeumen-entsorgen-transporte-zuerich"] .shero.hasimg .sphotow{
+    left:auto!important;
+    right:0!important;
+    width:min(100%, calc((100dvh - 72px) * 1024 / 992))!important;
+  }
+  body[data-page="raeumen-entsorgen-transporte-zuerich"] .shero.hasimg .sphotow img{
+    object-fit:contain!important;
+    object-position:center top!important;
   }
 }
