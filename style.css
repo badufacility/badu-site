@@ -952,3 +952,30 @@ img[src*="badu-logo"]{object-fit:contain!important;max-width:100%;height:auto}
 @media (max-width:1023px){
  body.has-rail:has(.env.is-open) .grb{opacity:0;pointer-events:none}
 }
+
+/* Fotos aprovadas quase quadradas: o quadro inteiro fica visível, com rosto e logo sem corte */
+body[data-page="praxisreinigung-zuerich"] .shero.hasimg .sphotow img,
+body[data-page="bueroreinigung-zuerich"] .shero.hasimg .sphotow img,
+body[data-page="baureinigung-zuerich"] .shero.hasimg .sphotow img{
+  object-fit:contain!important;
+  object-position:100% 0%!important;
+  background:transparent!important;
+}
+@media (max-width:760px),(max-width:1100px) and (max-aspect-ratio:1/1){
+  body[data-page="praxisreinigung-zuerich"] .shero.hasimg .sphotow img,
+  body[data-page="bueroreinigung-zuerich"] .shero.hasimg .sphotow img,
+  body[data-page="baureinigung-zuerich"] .shero.hasimg .sphotow img{
+    object-position:center 0%!important;
+  }
+  body[data-page="praxisreinigung-zuerich"] .shero.hasimg .sh1,
+  body[data-page="bueroreinigung-zuerich"] .shero.hasimg .sh1,
+  body[data-page="baureinigung-zuerich"] .shero.hasimg .sh1{
+    font-size:20px!important;
+    line-height:1.05!important;
+  }
+  body[data-page="praxisreinigung-zuerich"] .shero.hasimg .slead,
+  body[data-page="bueroreinigung-zuerich"] .shero.hasimg .slead,
+  body[data-page="baureinigung-zuerich"] .shero.hasimg .slead{
+    font-size:13px!important;
+  }
+}
