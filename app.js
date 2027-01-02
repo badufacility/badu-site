@@ -281,11 +281,11 @@ var GREV={"rating": 4.9, "count": 43, "url": "https://maps.app.goo.gl/Wn3R3nRprt
  var on=(nav.querySelector('a.on')||{}).dataset,cur=on?on.k:'';
  var h='<span class="ind"></span><span class="ghost"></span>'+
   '<button type="button" class="rtog" aria-label="Menü ausklappen" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>'+
-  '<a class="rlogo" href="'+R+'" aria-label="Badu – Startseite"><img src="'+R+'img/badu-logo.svg?v=20270101hq" alt="" width="913" height="333"><b>Badu Facility</b></a>';
+  '<a class="rlogo" href="'+R+'" aria-label="Badu – Startseite"><img src="'+R+'img/badu-logo.svg?v=20270102royal" alt="" width="913" height="333"><b>Badu Facility</b></a>';
  [].forEach.call(nav.querySelectorAll('a'),function(a){var k=a.dataset.k;if(!I[k])return;h+=item(a.getAttribute('href'),k,a.textContent.trim(),(k===cur?'on ':'')+(k==='abnahmegarantie'||k==='tipps'||k==='ueber-uns'?'desk':''),k===cur?' aria-current="page"':'')});
  h+='<span class="rsep"></span>'+item(W,'wa','WhatsApp','',' target="_blank" rel="noopener"').replace('</span><span class="tip">','</span><span class="rbadge"></span><span class="tip">')+item('tel:+41788307216','tel','Anrufen','desk')+'<button type="button" class="ri mob rmenu" aria-label="Menü öffnen">'+sv('menu')+'<span class="rt">Menü</span></button>'+
   '<span class="rgrow"></span><a class="rcta" href="'+(document.getElementById('offerte')?'#offerte':R+'offerte/')+'"'+(document.getElementById('offerte')?' data-pre=""':'')+'>'+sv('mail')+'<span>Offerte</span></a>';
- var fl=document.createElement('a');fl.className='rflogo';fl.href=R;fl.setAttribute('aria-label','Badu – Startseite');fl.innerHTML='<img src="'+R+'img/badu-logo.svg?v=20270101hq" alt="" width="913" height="333">';document.body.appendChild(fl);
+ var fl=document.createElement('a');fl.className='rflogo';fl.href=R;fl.setAttribute('aria-label','Badu – Startseite');fl.innerHTML='<img src="'+R+'img/badu-logo.svg?v=20270102royal" alt="" width="913" height="333">';document.body.appendChild(fl);
  var r=document.createElement('nav');r.className='rail';r.setAttribute('aria-label','Menü');r.innerHTML=h;document.body.appendChild(r);document.body.classList.add('has-rail');
  var ind=r.querySelector('.ind'),gh=r.querySelector('.ghost'),tog=r.querySelector('.rtog'),items=[].slice.call(r.querySelectorAll('.ri')),c=r.querySelector('.ri.on'),pinned=false,ht;
  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
